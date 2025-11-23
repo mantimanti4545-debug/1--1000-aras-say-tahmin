@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Sayı Tahmin Oyunu</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f0f0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.15);
+        width: 320px;
+        text-align: center;
+    }
+    input {
+        padding: 10px;
+        width: 80%;
+        margin: 10px 0;
+        font-size: 16px;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        background: #0078ff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #005fcc;
+    }
+    #message {
+        margin-top: 15px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Sayı Tahmin Oyunu</h2>
+    <p>1 ile 1000 arasında bir sayı tuttum. Tahmin et!</p>
+    <input type="number" id="guess" placeholder="Tahminin..." min="1" max="1000">
+    <button onclick="checkGuess()">Tahmin Et</button>
+    <p id="message"></p>
+</div>
+
+<script>
+    let secret = Math.floor(Math.random() * 1000) + 1;
+
+    function checkGuess() {
+        const guess = Number(document.getElementById("guess").value);
+        const message = document.getElementById("message");
+
+        if (!guess) {
+            message.textContent = "Lütfen bir sayı gir!";
+            return;
+        }
+
+        if (guess < 1 || guess > 1000) {
+            message.textContent = "Sayı 1 ile 1000 arasında olmalı!";
+            return;
+        }
+
+        if (guess === secret) {
+            message.textContent = "🎉 Tebrikler! Doğru bildin!";
+            message.style.color = "green";
+        } else if (guess < secret) {
+            message.textContent = "🔼 Daha büyük bir sayı dene.";
+            message.style.color = "blue";
+        } else {
+            message.textContent = "🔽 Daha küçük bir sayı dene.";
+            message.style.color = "red";
+        }
+    }
+</script>
+
+</body>
+</html>
